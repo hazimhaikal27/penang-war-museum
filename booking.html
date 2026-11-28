@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket &amp; Tour Calculator | Penang War Museum</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Internal CSS for receipt highlighting -->
+  <style>
+    .receipt-box {
+      background-color: #faf8f3;
+      border: 2px dashed #c69c2b;
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: auto;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand">PENANG WAR MUSEUM</a>
+    <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle Menu">&#9776;</button>
+    <ul id="navMenu" class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="history.html">WWII History</a></li>
+      <li><a href="exhibits.html">Bunkers &amp; Media</a></li>
+      <li><a href="booking.html" class="active">Ticket Calculator</a></li>
+      <li id="authNavArea"><a href="login.html">Login / Register</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <!-- Access Control Guard (Shown when logged out) -->
+    <div id="authGuard" class="form-card" style="text-align: center;">
+      <h2 class="section-title" style="border: none; padding: 0;">Authentication Required</h2>
+      <p style="margin: 1rem 0;">Please log in or register an account to calculate admission packages and reserve tickets.</p>
+      <a href="login.html" class="btn">Go to Login</a>
+      <a href="register.html" class="btn btn-secondary" style="margin-left: 0.5rem;">Register</a>
+    </div>
+
+    <!-- Protected Calculator & Booking Section (Shown when logged in) -->
+    <div id="bookingSection" style="display: none;">
+      <h1 class="section-title">Admission &amp; Guided Experience Calculator</h1>
+
+      <div class="grid-2">
+        <section class="card">
+          <form id="bookingForm" novalidate>
+            <div class="form-group">
+              <label for="visitDate">Preferred Visit Date *</label>
+              <input type="date" id="visitDate">
+              <span id="errVisitDate" class="error-msg"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="visitorType">Admission Category *</label>
+              <select id="visitorType">
+                <option value="mykad">Malaysian MyKad (Adult RM22 | Child RM12 | Senior/Student RM15)</option>
+                <option value="international">International Visitor (Adult RM38 | Child RM20 | Senior/Student RM28)</option>
+              </select>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="qtyAdult">Adults</label>
+                <input type="number" id="qtyAdult" min="0" max="50" value="1">
+              </div>
+              <div class="form-group">
+                <label for="qtyChild">Children (5–12 yrs)</label>
+                <input type="number" id="qtyChild" min="0" max="50" value="0">
+              </div>
+              <div class="form-group">
+                <label for="qtySenior">Seniors / Students</label>
+                <input type="number" id="qtySenior" min="0" max="50" value="0">
+              </div>
+              <div class="form-group">
+                <label for="qtyInfant">Children Under 5 (Free)</label>
+                <input type="number" id="qtyInfant" min="0" max="50" value="0">
+              </div>
+            </div>
+            <span id="errVisitors" class="error-msg"></span>
+
+            <hr style="margin: 1rem 0; border-color: #d6d0c4;">
+            <h3 style="margin-bottom: 0.6rem;">Optional Experiences &amp; Add-Ons</h3>
+
+            <div class="checkbox-row">
+              <input type="checkbox" id="addonGuided">
+              <label for="addonGuided" style="margin: 0;">Guided Bunker &amp; Tunnel Tour (+RM 15.00 / pax)</label>
+            </div>
+
+            <div class="checkbox-row">
+              <input type="checkbox" id="addonNight">
+              <label for="addonNight" style="margin: 0;">Night Historical Tour Pass (+RM 25.00 / pax)</label>
+            </div>
+
+            <div class="form-group" style="margin-top: 0.8rem;">
+              <label for="qtyAudio">Multi-Language Audio Guide Units (RM 8.00 / unit)</label>
+              <input type="number" id="qtyAudio" min="0" max="50" value="0">
+              <span id="errAudio" class="error-msg"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="promoCode">Promo Voucher Code (Optional)</label>
+              <input type="text" id="promoCode" placeholder="e.g., STUDENTFK or PENANG2030">
+              <span id="promoFeedback" class="error-msg"></span>
+            </div>
+
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+              <button type="button" id="calcBtn" class="btn btn-secondary">Calculate Total</button>
+              <button type="submit" id="confirmBookingBtn" class="btn">Confirm Reservation</button>
+              <button type="button" id="resetBtn" class="btn btn-danger">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="receipt-box">
+          <h3>Itemized Cost Breakdown</h3>
+          <p style="font-size: 0.9rem; color: #5a6158;">
+            * Groups of 10 or more paid visitors automatically receive a <strong>10% bulk discount</strong> on base tickets.
+          </p>
+
+          <table class="receipt-table">
+            <tbody>
+              <tr>
+                <td>Base Admission Tickets</td>
+                <td id="outBaseTickets">RM 0.00</td>
+              </tr>
+              <tr>
+                <td>Guided Tours &amp; Audio Add-Ons</td>
+                <td id="outAddons">RM 0.00</td>
+              </tr>
+              <tr>
+                <td>Group Bulk Discount (10%)</td>
+                <td id="outGroupDiscount">- RM 0.00</td>
+              </tr>
+              <tr>
+                <td>Promo Voucher Discount</td>
+                <td id="outPromoDiscount">- RM 0.00</td>
+              </tr>
+              <tr>
+                <td><strong>Net Taxable Subtotal</strong></td>
+                <td id="outSubtotal"><strong>RM 0.00</strong></td>
+              </tr>
+              <tr>
+                <td>Sales &amp; Service Tax (6% SST)</td>
+                <td id="outTax">RM 0.00</td>
+              </tr>
+              <tr class="total-row">
+                <td>Grand Total</td>
+                <td id="outGrandTotal">RM 0.00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div id="bookingConfirmation" class="alert-banner alert-success" style="display: none; margin-top: 1.2rem;"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Penang War Museum Heritage Portal | Batu Maung, Pulau Pinang</p>
+  </footer>
+
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/calculator.js"></script>
+</body>
+</html>

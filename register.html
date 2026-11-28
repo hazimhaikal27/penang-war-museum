@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Account | Penang War Museum</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand">PENANG WAR MUSEUM</a>
+    <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle Menu">&#9776;</button>
+    <ul id="navMenu" class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="history.html">WWII History</a></li>
+      <li><a href="exhibits.html">Bunkers &amp; Media</a></li>
+      <li><a href="booking.html">Ticket Calculator</a></li>
+      <li id="authNavArea"><a href="login.html" class="active">Login / Register</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <div class="form-card">
+      <h1 class="section-title">Create Visitor Account</h1>
+      <div id="regFeedback" class="alert-banner" style="display: none;"></div>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="regName">Full Name *</label>
+          <input type="text" id="regName" placeholder="e.g., Nor Hazim Haikal">
+          <span id="errRegName" class="error-msg"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email Address *</label>
+          <input type="email" id="regEmail" placeholder="visitor@example.com">
+          <span id="errRegEmail" class="error-msg"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="regPhone">Malaysian Phone Number *</label>
+          <input type="tel" id="regPhone" placeholder="e.g., 0123456789">
+          <span id="errRegPhone" class="error-msg"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="regNationality">Visitor Category *</label>
+          <select id="regNationality">
+            <option value="mykad">Malaysian Citizen (MyKad)</option>
+            <option value="international">International Visitor</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password *</label>
+          <input type="password" id="regPassword" placeholder="Min 8 chars, upper, lower, number, symbol">
+          <span id="errRegPassword" class="error-msg"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="regConfirmPassword">Confirm Password *</label>
+          <input type="password" id="regConfirmPassword" placeholder="Re-enter your password">
+          <span id="errRegConfirmPassword" class="error-msg"></span>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%;">Register Account</button>
+      </form>
+
+      <p style="margin-top: 1rem; text-align: center;">
+        Already have an account? <a href="login.html">Log in here</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Penang War Museum Heritage Portal | Batu Maung, Pulau Pinang</p>
+  </footer>
+
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

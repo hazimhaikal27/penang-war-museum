@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visitor Login | Penang War Museum</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand">PENANG WAR MUSEUM</a>
+    <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle Menu">&#9776;</button>
+    <ul id="navMenu" class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="history.html">WWII History</a></li>
+      <li><a href="exhibits.html">Bunkers &amp; Media</a></li>
+      <li><a href="booking.html">Ticket Calculator</a></li>
+      <li id="authNavArea"><a href="login.html" class="active">Login / Register</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <div class="form-card">
+      <h1 class="section-title">Visitor Authentication</h1>
+      <p style="margin-bottom: 1rem; color: #5a6158;">Log in to access the Ticket &amp; Guided Tour Calculator.</p>
+      <div id="loginFeedback" class="alert-banner" style="display: none;"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">Registered Email *</label>
+          <input type="email" id="loginEmail" placeholder="visitor@example.com">
+          <span id="errLoginEmail" class="error-msg"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password *</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password">
+          <span id="errLoginPassword" class="error-msg"></span>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%;">Log In</button>
+      </form>
+
+      <p style="margin-top: 1rem; text-align: center;">
+        New visitor? <a href="register.html">Create an account here</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Penang War Museum Heritage Portal | Batu Maung, Pulau Pinang</p>
+  </footer>
+
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WWII History | Penang War Museum</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Internal CSS for vertical timeline layout -->
+  <style>
+    .timeline {
+      border-left: 4px solid #c69c2b;
+      padding-left: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.6rem;
+      background: #ffffff;
+      padding: 1.2rem;
+      border-radius: 8px;
+      border: 1px solid #d6d0c4;
+    }
+    .timeline-year {
+      display: inline-block;
+      background-color: #1d241b;
+      color: #c69c2b;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body id="top">
+  <nav class="navbar">
+    <a href="index.html" class="brand">PENANG WAR MUSEUM</a>
+    <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle Menu">&#9776;</button>
+    <ul id="navMenu" class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="history.html" class="active">WWII History</a></li>
+      <li><a href="exhibits.html">Bunkers &amp; Media</a></li>
+      <li><a href="booking.html">Ticket Calculator</a></li>
+      <li id="authNavArea"><a href="login.html">Login / Register</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <h1 class="section-title">Historical Chronology of Batu Maung Fortress</h1>
+    <p>Trace how the hilltop fortification evolved from a British naval defense post into a preserved national heritage site.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="timeline-year">1930s</span>
+        <h3>British Strategic Construction</h3>
+        <p>Recognizing Penang's strategic value along the Straits of Malacca, the British military constructed reinforced concrete bunkers, subterranean tunnels, and coastal gun batteries manned by British, Malay, and Indian regiments.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">December 1941</span>
+        <h3>Fall of Penang &amp; Evacuation</h3>
+        <p>Following aerial bombardments on George Town, Allied forces evacuated Penang Island. The intact Batu Maung fortress was subsequently occupied by Imperial Japanese forces.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">1942 – 1945</span>
+        <h3>Japanese Military Occupation</h3>
+        <p>During the occupation, the fortress served as a coastal garrison, interrogation facility, and detention center until Japan's surrender in August 1945.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2002 – Present</span>
+        <h3>Conservation &amp; Public Opening</h3>
+        <p>After decades of being reclaimed by tropical jungle, the site was restored and opened to visitors as the Penang War Museum to educate future generations on the human cost of war.</p>
+      </div>
+    </div>
+
+    <a href="#top" class="btn btn-secondary">Back to Top</a>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Penang War Museum Heritage Portal | <a href="exhibits.html">Next: Explore Bunkers &amp; Media &rarr;</a></p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

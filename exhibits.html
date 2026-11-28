@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bunkers &amp; Multimedia | Penang War Museum</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand">PENANG WAR MUSEUM</a>
+    <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle Menu">&#9776;</button>
+    <ul id="navMenu" class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="history.html">WWII History</a></li>
+      <li><a href="exhibits.html" class="active">Bunkers &amp; Media</a></li>
+      <li><a href="booking.html">Ticket Calculator</a></li>
+      <li id="authNavArea"><a href="login.html">Login / Register</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <h1 class="section-title">Interactive Fortress Exhibits &amp; Multimedia</h1>
+
+    <div class="grid-2">
+      <!-- Multimedia Type 2: HTML5 Video Player -->
+      <section class="card">
+        <h3>1. Underground Tunnel Walkthrough (Video)</h3>
+        <video controls width="100%" poster="assets/images/bunker.jpg" style="border-radius: 6px; margin: 0.6rem 0;">
+          <source src="assets/video/tunnel.mp4" type="video/mp4">
+          Your browser does not support the HTML5 video tag.
+        </video>
+        <p>Explore the 9-meter-deep escape shaft and concrete ventilation corridors connecting the ammunition depot to the coastal batteries.</p>
+      </section>
+
+      <!-- Multimedia Type 3: HTML5 Audio Broadcast -->
+      <section class="card">
+        <h3>2. Archival Audio: 1941 Radio Broadcast of British Malaya</h3>
+        <p style="margin-bottom: 0.8rem;">Listen to the historical 1941 radio broadcast recorded prior to the Japanese occupation of Malaya:</p>
+        <audio controls style="width: 100%; margin: 0.8rem 0;">
+          <source src="assets/audio/radio-message.mp3" type="audio/mpeg">
+          Your browser does not support the HTML5 audio element.
+        </audio>
+        <p><strong>Historical Context:</strong> Broadcasts like this warned residents across Penang and Singapore of impending air raids in December 1941.</p>
+      </section>
+    </div>
+
+    <div class="grid-2" style="margin-top: 1.8rem;">
+      <!-- Multimedia Type 4: Custom Inline SVG Diagram -->
+      <section class="card">
+        <h3>3. Fortress Tactical Zone Schematic (SVG)</h3>
+        <svg viewBox="0 0 400 210" width="100%" style="background:#f5f2eb; border-radius:6px; border:1px solid #d6d0c4; margin:0.6rem 0;">
+          <rect x="20" y="20" width="110" height="60" rx="6" fill="#344030" />
+          <text x="75" y="55" fill="#ffffff" font-size="12" text-anchor="middle">North Gun Pit</text>
+          <line x1="130" y1="50" x2="240" y2="50" stroke="#c69c2b" stroke-width="4" stroke-dasharray="6,4" />
+          <rect x="240" y="20" width="135" height="60" rx="6" fill="#1d241b" />
+          <text x="307" y="55" fill="#c69c2b" font-size="12" text-anchor="middle">Ammo Bunker (-9m)</text>
+          <line x1="307" y1="80" x2="307" y2="125" stroke="#c69c2b" stroke-width="4" />
+          <rect x="140" y="125" width="235" height="60" rx="6" fill="#344030" />
+          <text x="257" y="160" fill="#ffffff" font-size="12" text-anchor="middle">Logistics Barrack &amp; Cookhouse</text>
+        </svg>
+        <p>Top-down schematic showing the subterranean tunnel link between the ammunition magazine and the North Gun Pit.</p>
+      </section>
+
+      <!-- Multimedia Type 5: Embedded Interactive Google Map -->
+      <section class="card">
+        <h3>4. Bukit Batu Maung Location Map</h3>
+        <div class="map-container" style="margin-top: 0.6rem;">
+          <iframe
+            title="Penang War Museum Location Map"
+            src="https://www.google.com/maps?q=Penang+War+Museum,+Batu+Maung&output=embed"
+            loading="lazy">
+          </iframe>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Penang War Museum Heritage Portal | <a href="booking.html">Book Your Visit &rarr;</a></p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
